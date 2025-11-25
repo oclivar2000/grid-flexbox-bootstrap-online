@@ -1,0 +1,267 @@
+/* style.css */
+
+/* Box modeling global */
+*,
+*::before,
+*::after {
+  box-sizing: border-box; /* recomendado: usar border-box para manejo consistente */
+}
+
+:root{
+  --bg: #fbfbfd;
+  --primary: #7c3aed; /* morado */
+  --primary-600: #6d28d9;
+  --muted: #6b7280;
+  --card: #fff;
+  --accent: #10b981;
+  --radius: 12px;
+  --gap: 1.25rem;
+  --max-width: 1200px;
+  --container-padding: 1rem;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+/* reset y base */
+html,body{
+  height:100%;
+  margin:0;
+  background:var(--bg);
+  color:#111827;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+.grid-contenedor-padre {
+  max-width: var(--max-width);
+  margin: 1.5rem auto;
+  display: grid;
+
+  /* Grid layout en desktop: header arriba, main y aside en dos columnas, footer abajo */
+  grid-template-columns: 1fr 320px;
+  grid-template-rows: auto 1fr auto;
+  grid-template-areas:
+    "header header"
+    "main aside"
+    "footer footer";
+  gap: var(--gap);
+  padding: var(--container-padding);
+}
+
+/* grid-item-hijo base */
+.grid-item-hijo {
+  background: none;
+  border-radius: 10px;
+}
+
+/* Header */
+.header { grid-area: header; }
+.header-inner {
+  display:flex;                 /* flexbox para alinear logo y nav */
+  align-items:center;
+  justify-content:space-between;
+  gap:1rem;
+  background: linear-gradient(90deg, rgba(124,58,237,0.08), rgba(16,185,129,0.03));
+  padding: 0.8rem 1.2rem;
+  border-radius: var(--radius);
+}
+
+/* Logo area */
+.logo{
+  display:flex;
+  gap:0.75rem;
+  align-items:center;
+}
+.logo img{
+  width:56px;
+  height:56px;
+  object-fit:cover;
+  border-radius:8px;
+  border:2px solid rgba(0,0,0,0.04);
+  background:#fff;
+}
+.brand h1{
+  margin:0;
+  font-family: "Montserrat", sans-serif;
+  font-size:1.1rem;
+  letter-spacing:0.2px;
+}
+.brand small{ display:block; color:var(--muted); font-size:0.75rem; }
+
+/* Nav (flexbox) */
+.nav .nav-list{
+  list-style:none;
+  margin:0;
+  padding:0;
+  display:flex;
+  gap:0.5rem;
+  align-items:center;
+}
+.nav-list li a{
+  text-decoration:none;
+  color: #111827;
+  padding:0.45rem 0.8rem;
+  border-radius:8px;
+  font-weight:500;
+}
+.nav-list li a:hover{ background: rgba(17,24,39,0.04); }
+
+/* CTA */
+.btn-cta{
+  background:var(--primary);
+  color:white;
+  padding:0.45rem 0.8rem;
+  border-radius:8px;
+  box-shadow: 0 6px 18px rgba(99,102,241,0.12);
+}
+
+/* Main */
+.main { grid-area: main; padding:1rem; background:transparent; }
+.hero{
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap:1rem;
+  align-items:center;
+  padding:1rem;
+  background: linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,255,255,0.7));
+  border-radius: 10px;
+  box-shadow: 0 6px 18px rgba(15,23,42,0.03);
+}
+
+/* Hero text (flexbox column) */
+.hero-text{
+  display:flex;
+  flex-direction:column;
+  gap:0.75rem;
+  padding:0.5rem 1rem;
+}
+.hero-text h2{
+  margin:0;
+  font-family: "Montserrat", sans-serif;
+  font-size:1.75rem;
+  color: #111827;
+}
+.hero-text p{ margin:0; color:var(--muted); line-height:1.4; }
+.btn-primary{
+  display:inline-block;
+  margin-top:0.5rem;
+  padding:0.6rem 0.9rem;
+  border-radius:10px;
+  background:var(--primary-600);
+  color:white;
+  text-decoration:none;
+}
+
+/* Hero image */
+.hero-image img{ width:100%; height:100%; object-fit:cover; border-radius:10px; }
+
+/* Servicios cards: usar grid para la sección y flexbox dentro de las cards */
+.servicios{
+  margin-top:1rem;
+  padding:1rem;
+  background:var(--card);
+  border-radius:10px;
+  box-shadow: 0 6px 18px rgba(15,23,42,0.03);
+}
+.servicios h3{ margin:0 0 0.75rem 0; font-size:1.1rem; }
+.cards{
+  display:grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap:0.75rem;
+}
+.card{
+  background: linear-gradient(180deg, #fff, #fbfbfe);
+  padding:0.9rem;
+  border-radius:10px;
+  display:flex;               /* flexbox: icon + contenido */
+  gap:0.75rem;
+  align-items:flex-start;
+  box-shadow: 0 4px 12px rgba(2,6,23,0.04);
+}
+.card-icon{
+  font-size:1.75rem;
+  line-height:1;
+  width:46px;
+  height:46px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background: rgba(124,58,237,0.08);
+  border-radius:8px;
+}
+
+/* Aside (info lateral) */
+.aside { grid-area: aside; display:flex; flex-direction:column; gap:1rem; }
+.aside-box{
+  background:var(--card);
+  padding:1rem;
+  border-radius:10px;
+  box-shadow: 0 6px 18px rgba(15,23,42,0.03);
+}
+.aside-box h4{ margin:0 0 0.5rem 0; font-size:1rem; }
+.aside-box p{ margin:0 0 0.5rem 0; color:var(--muted); }
+.link-more{ display:inline-block; text-decoration:none; margin-top:0.25rem; color:var(--primary-600); }
+
+/* Footer */
+.footer { grid-area: footer; }
+.footer-inner{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:0.75rem 1rem;
+  border-radius:10px;
+  background: linear-gradient(90deg, rgba(0,0,0,0.02), rgba(0,0,0,0.01));
+}
+.social a{ margin-left:0.5rem; text-decoration:none; font-weight:600; color:var(--muted); }
+
+/* Small screens: cambios mediante media queries */
+/* mobile first -> aplicamos media query para <= 768px */
+@media (max-width: 768px) {
+  .grid-contenedor-padre{
+    margin:0;
+    padding:0.75rem;
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto 1fr auto;
+    grid-template-areas:
+      "header"
+      "hero"
+      "main"
+      "footer";
+  }
+
+  /* Hacemos que el aside se muestre como sección debajo del main */
+  .aside { order: 4; }
+
+  .header-inner { padding:0.6rem; }
+  .nav .nav-list{
+    gap:0.35rem;
+    font-size:0.95rem;
+    flex-wrap:wrap;
+  }
+
+  .hero{
+    grid-template-columns: 1fr;
+    padding:0.6rem;
+  }
+
+  .hero-text h2{ font-size:1.3rem; }
+  .cards { grid-template-columns: 1fr; }
+
+  .aside-box { padding:0.8rem; }
+
+  .footer-inner{
+    flex-direction:column;
+    gap:0.5rem;
+    text-align:center;
+    padding:0.6rem;
+  }
+}
+
+/* Extra large screens adjustments */
+@media (min-width: 1200px) {
+  .grid-contenedor-padre {
+    padding: 1.5rem;
+    gap:1.5rem;
+  }
+  .hero-text h2{ font-size:2rem; }
+  .cards{ grid-template-columns: repeat(4, 1fr); }
+}

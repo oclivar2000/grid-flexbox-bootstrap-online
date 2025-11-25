@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>VetCare - Inicio</title>
+
+  <!-- Tipografía -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Montserrat:wght@700&display=swap" rel="stylesheet">
+
+  <!-- Estilos -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Contenedor Grid padre -->
+  <div class="grid-contenedor-padre">
+    <!-- Header (grid-item-hijo) -->
+    <header class="grid-item-hijo header" role="banner" aria-label="Cabecera">
+      <div class="header-inner">
+        <div class="logo">
+          <!-- ruta a la imagen subida por usuario -->
+          <img src="/images/logo.png" alt="Logo VetCare" />
+          <div class="brand">
+            <h1>VetCare</h1>
+            <small>Cuidado integral para tu mascota</small>
+          </div>
+        </div>
+
+        <!-- Navegación - usa flexbox -->
+        <nav class="nav" role="navigation" aria-label="Principal">
+          <ul class="nav-list">
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="ofertas.html">Ofertas</a></li>
+            <li><a href="#servicios">Servicios</a></li>
+            <li><a href="#contacto" class="btn-cta">Reserva</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Hero / Main content (grid-item-hijo) -->
+    <main class="grid-item-hijo main" role="main">
+      <section class="hero">
+        <div class="hero-text">
+          <h2>Tu veterinaria de confianza</h2>
+          <p>Atención profesional, amor por los animales y servicios integrales para mantener a tu mascota feliz y saludable.</p>
+          <a href="#servicios" class="btn-primary">Ver servicios</a>
+        </div>
+        <div class="hero-image" aria-hidden="true">
+          <!-- imagen de apoyo (puedes reemplazar) -->
+          <img src="/images/foto1.jpeg" alt="Perro y veterinario" />
+        </div>
+      </section>
+
+      <!-- Cards de servicios: usaremos flexbox para disposición interna -->
+      <section id="servicios" class="servicios">
+        <h3>Nuestros servicios</h3>
+        <div class="cards">
+          <article class="card">
+            <div class="card-icon">🩺</div>
+            <h4>Consultas</h4>
+            <p>Atención médica preventiva y curativa para perros y gatos.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">💉</div>
+            <h4>Vacunación</h4>
+            <p>Calendario completo para mantener las defensas de tu mascota.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">✂️</div>
+            <h4>Peluquería</h4>
+            <p>Baño y corte profesional para todos los tamaños y razas.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">🏥</div>
+            <h4>Cirugías</h4>
+            <p>Procedimientos realizados con anestesia segura y control post-operatorio.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- Aside lateral (grid-item-hijo) -->
+    <aside class="grid-item-hijo aside" aria-label="Información adicional">
+      <div class="aside-box">
+        <h4>Promoción</h4>
+        <p>20% de descuento en la primera consulta para nuevos clientes.</p>
+        <a href="ofertas.html" class="link-more">Ver ofertas</a>
+      </div>
+
+      <div class="aside-box">
+        <h4>Contacto rápido</h4>
+        <p>Tel: +56 9 1234 5678</p>
+        <p>Email: contacto@vetcare.cl</p>
+      </div>
+    </aside>
+
+    <!-- Footer (grid-item-hijo) -->
+    <footer class="grid-item-hijo footer" role="contentinfo" id="contacto">
+      <div class="footer-inner">
+        <div class="foot-links">
+          <p>&copy; <span id="year"></span> VetCare. Todos los derechos reservados.</p>
+        </div>
+        <div class="social">
+          <a href="#" aria-label="Instagram">IG</a>
+          <a href="#" aria-label="Facebook">FB</a>
+          <a href="#" aria-label="Twitter">TW</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // JS mínimo: actualizar año
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

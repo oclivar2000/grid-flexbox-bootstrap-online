@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>VetCare - Ofertas</title>
+
+  <!-- Bootstrap CDN (permitido en la página de ofertas) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.4.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Tipografía -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Montserrat:wght@600&display=swap" rel="stylesheet">
+  <style>
+    body{ font-family: "Inter", sans-serif; background:#fbfbfd; padding:1.5rem;}
+    .topbar{ display:flex; align-items:center; justify-content:space-between; gap:1rem; margin-bottom:1rem;}
+    .logo img{ width:50px; height:50px; border-radius:8px; object-fit:cover; }
+    .card-offer{ border-radius:12px; box-shadow:0 10px 30px rgba(2,6,23,0.06); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <div class="d-flex align-items-center gap-2 logo">
+        <img src="/images/logo.png" alt="Logo">
+        <div>
+          <h4 class="mb-0">VetCare</h4>
+          <small class="text-muted">Ofertas y promociones</small>
+        </div>
+      </div>
+      <div>
+        <a href="index.html" class="btn btn-outline-primary">Volver al inicio</a>
+      </div>
+    </div>
+
+    <h2 class="mb-3">Ofertas especiales</h2>
+
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+      <div class="col">
+        <div class="card card-offer h-100">
+          <img src="/images/foto1.jpeg" class="card-img-top" alt="Oferta 1">
+          <div class="card-body">
+            <h5 class="card-title">20% en Consulta Inicial</h5>
+            <p class="card-text">Descuento para nuevos pacientes. Incluye revisión general y plan de vacunación.</p>
+            <a href="#" class="btn btn-primary">Reservar</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col">
+        <div class="card card-offer h-100">
+          <img src="/images/foto1.jpeg" class="card-img-top" alt="Oferta 2">
+          <div class="card-body">
+            <h5 class="card-title">Pack Vacunación - 2x1</h5>
+            <p class="card-text">Vacunas seleccionadas a precio especial para perros y gatos.</p>
+            <a href="#" class="btn btn-primary">Aprovechar</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col">
+        <div class="card card-offer h-100">
+          <img src="/images/foto1.jpeg" class="card-img-top" alt="Oferta 3">
+          <div class="card-body">
+            <h5 class="card-title">Peluquería - 15% OFF</h5>
+            <p class="card-text">Baño, corte y secado profesional con productos hipoalergénicos.</p>
+            <a href="#" class="btn btn-primary">Reservar</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- más ofertas de ejemplo -->
+      <div class="col">
+        <div class="card card-offer h-100">
+          <img src="/images/foto1.jpeg" class="card-img-top" alt="Oferta 4">
+          <div class="card-body">
+            <h5 class="card-title">Chequeo geriátrico - 30% OFF</h5>
+            <p class="card-text">Paquete de control para mascotas mayores con pruebas incluidas.</p>
+            <a href="#" class="btn btn-primary">Consultanos</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="mt-4 text-muted">
+      <small>&copy; <span id="year2"></span> VetCare. Condiciones aplican.</small>
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById('year2').textContent = new Date().getFullYear();
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.4.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
